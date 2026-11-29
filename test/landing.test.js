@@ -78,7 +78,7 @@ test('link nhóm Zalo trên landing Kỹ sư và site chính', async () => {
   const link = `href="${url}" target="_blank" rel="noopener"`;
   assert.ok((await (await get('/lp/ky-su')).text()).includes(`${link} data-track="JoinZaloGroup"`));
   assert.ok(!(await (await get('/lp/du-hoc')).text()).includes(url));
-  for (const p of ['/vi/', '/vi/lien-he', '/vi/gioi-thieu', '/en/', '/zh/']) assert.ok((await (await get(p)).text()).includes(link), p);
+  for (const p of ['/vi/', '/vi/lien-he', '/vi/ve-chung-toi', '/en/', '/zh/']) { const r = await get(p); assert.equal(r.status, 200, p); assert.ok((await r.text()).includes(link), p); }
   setSetting('social_zalo_group', 'javascript:alert(1)');
   assert.ok(!(await (await get('/lp/ky-su')).text()).includes('JoinZaloGroup'));
   setSetting('social_zalo_group', '');
