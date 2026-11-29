@@ -73,6 +73,17 @@ test('nút nhóm Facebook chỉ có trên landing Kỹ sư và đọc từ cài 
   assert.ok(!(await (await get('/lp/ky-su')).text()).includes('JoinGroup'));
 });
 
+test('link nhóm Zalo trên landing Kỹ sư và site chính', async () => {
+  const url = 'https://zalo.me/g/vkb8vnvllf7smilbavbi';
+  const link = `href="${url}" target="_blank" rel="noopener"`;
+  assert.ok((await (await get('/lp/ky-su')).text()).includes(`${link} data-track="JoinZaloGroup"`));
+  assert.ok(!(await (await get('/lp/du-hoc')).text()).includes(url));
+  for (const p of ['/vi/', '/vi/lien-he', '/vi/gioi-thieu', '/en/', '/zh/']) assert.ok((await (await get(p)).text()).includes(link), p);
+  setSetting('social_zalo_group', 'javascript:alert(1)');
+  assert.ok(!(await (await get('/lp/ky-su')).text()).includes('JoinZaloGroup'));
+  setSetting('social_zalo_group', '');
+});
+
 test('đăng ký từ landing lưu đúng chương trình', async () => {
   const body = new URLSearchParams({ name: 'Nguyễn Văn A', phone: '0912345678', ref_title: 'Hệ 1+4', source: 'https://x/lp/du-hoc?utm_source=fb' });
   const r = await fetch(`${base}/lp/du-hoc/dang-ky`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body });

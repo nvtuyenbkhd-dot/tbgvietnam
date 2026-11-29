@@ -124,7 +124,7 @@
   "footer": {
     "about": "留學、勞務輸出與台灣工程師諮詢。透明、負責、長期陪伴。",
     "programs": "專案", "company": "公司", "offices": "辦事處", "rights": "版權所有。",
-    "hq": "總部", "hcm": "胡志明市辦事處", "taiwan": "台灣辦事處", "social": {"title":"追蹤我們","fanpage":"台灣工程師粉絲專頁","tiktok":"TikTok @kysutaiwan","youtube":"台灣工程師 YouTube","group":"Facebook 社團"}
+    "hq": "總部", "hcm": "胡志明市辦事處", "taiwan": "台灣辦事處", "social": {"title":"追蹤我們","fanpage":"台灣工程師粉絲專頁","tiktok":"TikTok @kysutaiwan","youtube":"台灣工程師 YouTube","group":"Facebook 社團","zaloGroup":"Zalo 群組：每日職缺更新"}
   },
   "lang_switch": "語言"
 }

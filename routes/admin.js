@@ -92,7 +92,7 @@ const colsOf = (f) => (f.ml ? LANG_TABS.map(([l]) => `${f.n}_${l}`) : [f.n]);
 const SETTING_FIELDS = [
   ['hotline', 'Hotline hiển thị (ví dụ 0982.735.714)'], ['hotline_tel', 'Số gọi/Zalo (chỉ chữ số, ví dụ 0982735714)'], ['zalo', 'Số Zalo (chỉ chữ số)'],
   ['email', 'Email liên hệ'], ['facebook', 'Link Facebook (cũ, không còn dùng)'],
-  ['social_fb_page', 'Link Fanpage Facebook (https://...)'], ['social_tiktok', 'Link TikTok (https://...)'], ['social_youtube', 'Link YouTube (https://...)'], ['social_fb_group', 'Link nhóm Facebook (https://...)'],
+  ['social_fb_page', 'Link Fanpage Facebook (https://...)'], ['social_tiktok', 'Link TikTok (https://...)'], ['social_youtube', 'Link YouTube (https://...)'], ['social_fb_group', 'Link nhóm Facebook (https://...)'], ['social_zalo_group', 'Link nhóm Zalo cập nhật đơn (https://zalo.me/g/...)'],
   ['hours_vi', 'Giờ làm việc'],
   ['pixel_meta', 'Landing: Meta Pixel ID (chỉ chữ số)'], ['pixel_tiktok', 'Landing: TikTok Pixel ID (ví dụ C1ABCDEF...)'],
   ['ga4_id', 'Landing: Google Analytics 4 (G-XXXXXXXXXX)'], ['gads_id', 'Landing: Google Ads (AW-123456789)'], ['gads_label', 'Landing: Google Ads nhãn chuyển đổi (phần sau dấu / )'],
