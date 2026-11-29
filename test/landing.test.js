@@ -84,6 +84,20 @@ test('link nhóm Zalo trên landing Kỹ sư và site chính', async () => {
   setSetting('social_zalo_group', '');
 });
 
+test('link YouTube và TikTok chỉ ở cuối landing Kỹ sư', async () => {
+  const r = await get('/lp/ky-su');
+  assert.equal(r.status, 200);
+  const [top, foot] = (await r.text()).split('<footer');
+  for (const [url, ev, key] of [['https://www.youtube.com/@kysutaiwan', 'YouTubeClick', 'social_youtube'], ['https://www.tiktok.com/@kysutaiwan', 'TikTokClick', 'social_tiktok']]) {
+    assert.ok(foot.includes(`href="${url}" target="_blank" rel="noopener" data-track="${ev}"`), ev);
+    assert.ok(!top.includes(ev), `${ev} không đặt ở phần trên`);
+    assert.ok(!(await (await get('/lp/du-hoc')).text()).includes(ev));
+    setSetting(key, 'javascript:alert(1)');
+    assert.ok(!(await (await get('/lp/ky-su')).text()).includes(ev));
+    setSetting(key, '');
+  }
+});
+
 test('đăng ký từ landing lưu đúng chương trình', async () => {
   const body = new URLSearchParams({ name: 'Nguyễn Văn A', phone: '0912345678', ref_title: 'Hệ 1+4', source: 'https://x/lp/du-hoc?utm_source=fb' });
   const r = await fetch(`${base}/lp/du-hoc/dang-ky`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body });

@@ -55,6 +55,16 @@
         if (window.gtag && d.ga4) window.gtag('event', 'join_zalo_group', { send_to: d.ga4, group_id: 'zalo', program: program });
         return;
       }
+      if (event === 'YouTubeClick') {
+        if (window.fbq) window.fbq('trackCustom', 'YouTubeClick', { content_name: NAME, content_category: program });
+        if (window.gtag && d.ga4) window.gtag('event', 'youtube_click', { send_to: d.ga4, program: program });
+        return;
+      }
+      if (event === 'TikTokClick') {
+        if (window.fbq) window.fbq('trackCustom', 'TikTokClick', { content_name: NAME, content_category: program });
+        if (window.gtag && d.ga4) window.gtag('event', 'tiktok_click', { send_to: d.ga4, program: program });
+        return;
+      }
       if (window.fbq) window.fbq('track', event, { content_name: NAME, content_category: program });
       if (window.ttq) window.ttq.track(event === 'Lead' ? 'SubmitForm' : 'Contact', { content_name: NAME });
       if (window.gtag) {

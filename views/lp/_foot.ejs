@@ -18,6 +18,8 @@
         <% if (S.email) { %><li><a href="mailto:<%= S.email %>"><%= S.email %></a></li><% } %>
         <% if (page.program === 'engineer' && /^https:\/\//.test(S.social_fb_group || '')) { %><li><a href="<%= S.social_fb_group %>" target="_blank" rel="noopener" data-track="JoinGroup">Tham gia nhóm Facebook</a></li><% } %>
         <% if (page.program === 'engineer' && /^https:\/\//.test(S.social_zalo_group || '')) { %><li><a href="<%= S.social_zalo_group %>" target="_blank" rel="noopener" data-track="JoinZaloGroup">Nhóm Zalo cập nhật đơn mỗi ngày</a></li><% } %>
+        <% if (page.program === 'engineer' && /^https:\/\//.test(S.social_youtube || '')) { %><li><a href="<%= S.social_youtube %>" target="_blank" rel="noopener" data-track="YouTubeClick">Xem video tư vấn trên YouTube</a></li><% } %>
+        <% if (page.program === 'engineer' && /^https:\/\//.test(S.social_tiktok || '')) { %><li><a href="<%= S.social_tiktok %>" target="_blank" rel="noopener" data-track="TikTokClick">Xem video trên TikTok @kysutaiwan</a></li><% } %>
         <li><a href="<%= mainUrl %>/vi/" rel="noopener">Website chính: duhoctbg.com</a></li>
       </ul>
     </div>
@@ -31,7 +33,7 @@
   <% if (C.messenger) { %><a class="lp-dock__a" href="<%= C.messenger %>" target="_blank" rel="noopener" data-track="Contact" data-channel="messenger">Messenger</a><% } %>
   <a class="lp-dock__a lp-dock__reg" href="#dang-ky">Đăng ký</a>
 </div>
-<script src="/js/lp-track.js?v=3" defer></script>
+<script src="/js/lp-track.js?v=4" defer></script>
 <script src="/js/landing.js?v=1" defer></script>
 </body>
 </html>
