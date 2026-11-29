@@ -364,7 +364,8 @@
       ],
       "benefits": [
         "Day shift. Overtime depending on workload, paid under Taiwan regulations.",
-        "The company helps arrange dormitory, with deduction based on actual rent. Lunch provided on work days."
+        "The company helps arrange dormitory, with deduction based on actual rent. Lunch provided on work days.",
+        "Dormitory: average cost NT$2,500–3,000/month."
       ]
     },
     "zh": {
@@ -385,7 +386,8 @@
       ],
       "benefits": [
         "日班。加班視工作情況而定，依臺灣規定計算。",
-        "公司協助安排宿舍，依實際租金扣除。上班日提供午餐。"
+        "公司協助安排宿舍，依實際租金扣除。上班日提供午餐。",
+        "宿舍：每月平均費用新台幣2,500至3,000元。"
       ]
     }
   },
@@ -407,7 +409,8 @@
       ],
       "benefits": [
         "Base salary plus overtime. Meals and accommodation at own expense; other deductions under Taiwan regulations.",
-        "3-year contract."
+        "3-year contract.",
+        "Dormitory: average cost NT$2,500–3,000/month."
       ]
     },
     "zh": {
@@ -427,7 +430,8 @@
       ],
       "benefits": [
         "底薪加加班費。伙食及住宿自理；其他扣款依臺灣規定。",
-        "合約3年。"
+        "合約3年。",
+        "宿舍：每月平均費用新台幣2,500至3,000元。"
       ]
     }
   },
@@ -470,6 +474,90 @@
         "每月22天。平日及假日加班依臺灣勞動基準法計算。",
         "提供午餐。住宿費用可協商；與基層勞工同住則免付住宿費。",
         "合約3年。"
+      ]
+    }
+  },
+  "ky-su-khoan-cat-tram-chong-chay-tan-bac": {
+    "en": {
+      "title": "Engineers for Drilling, Cutting and Firestop Sealing Works – New Taipei (5 people)",
+      "industry": "Construction – fire protection",
+      "location": "New Taipei",
+      "salary": "NT$48,000/month",
+      "gender": "",
+      "age": "25–40",
+      "description": [
+        "Hands-on site work in drilling, cutting and firestop sealing.",
+        "Work at height is required."
+      ],
+      "requirements": [
+        "Aged 25–40.",
+        "At least 1 year of construction site experience.",
+        "Experience in drilling, cutting or firestop sealing."
+      ],
+      "benefits": [
+        "1-year contract; start as soon as possible.",
+        "Meals are not provided; NT$2,500/month is deducted for board and lodging."
+      ]
+    },
+    "zh": {
+      "title": "鑽孔、切割及防火填塞施工工程師－新北（5名）",
+      "industry": "營造－消防防火",
+      "location": "新北",
+      "salary": "每月新台幣48,000元",
+      "gender": "",
+      "age": "25–40",
+      "description": [
+        "於工地現場實際施作鑽孔、切割及防火填塞工程。",
+        "需配合高處作業。"
+      ],
+      "requirements": [
+        "年齡25至40歲。",
+        "具至少1年工地經驗。",
+        "具鑽孔、切割或防火填塞經驗。"
+      ],
+      "benefits": [
+        "合約1年，愈早到職愈好。",
+        "不供餐；每月扣膳宿費新台幣2,500元。"
+      ]
+    }
+  },
+  "ky-su-lai-may-cong-trinh-toan-dai-loan": {
+    "en": {
+      "title": "Construction Machinery Operator Engineers – All over Taiwan",
+      "industry": "Construction – machinery operation",
+      "location": "All over Taiwan (by project site)",
+      "salary": "NT$48,000/month (lunch allowance included)",
+      "gender": "",
+      "age": "",
+      "description": [
+        "Operate construction machinery at project sites across Taiwan."
+      ],
+      "requirements": [
+        "Skilled in operating construction machinery."
+      ],
+      "benefits": [
+        "6 days off per month.",
+        "Overtime paid at NT$220/hour on weekdays, Saturdays and Sundays.",
+        "Dormitory: average cost NT$2,500–3,000/month."
+      ]
+    },
+    "zh": {
+      "title": "工程機械操作工程師－全臺灣",
+      "industry": "營造－機械操作",
+      "location": "全臺灣（依工地）",
+      "salary": "每月新台幣48,000元（含午餐費）",
+      "gender": "",
+      "age": "",
+      "description": [
+        "於全臺各工地操作工程機械。"
+      ],
+      "requirements": [
+        "具工程機械操作技術。"
+      ],
+      "benefits": [
+        "每月休假6天。",
+        "加班費每小時新台幣220元，平日、週六及週日皆適用。",
+        "宿舍：每月平均費用新台幣2,500至3,000元。"
       ]
     }
   }
