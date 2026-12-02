@@ -98,6 +98,17 @@ test('link YouTube và TikTok chỉ ở cuối landing Kỹ sư', async () => {
   }
 });
 
+test('video giới thiệu có trên landing Kỹ sư, tệp phục vụ được và tua được', async () => {
+  const html = await (await get('/lp/ky-su')).text();
+  assert.equal((html.match(/<video /g) || []).length, 2);
+  assert.ok(html.includes('preload="none"') && !html.includes('autoplay'));
+  assert.ok(!(await (await get('/lp/du-hoc')).text()).includes('<video'));
+  for (const f of ['ky-su-16x9.mp4', 'ky-su-9x16.mp4', 'ky-su-16x9.jpg', 'ky-su-9x16.jpg']) {
+    const r = await get(`/video/tvc/${f}`, { Range: 'bytes=0-99' });
+    assert.equal(r.status, 206, f);
+  }
+});
+
 test('đăng ký từ landing lưu đúng chương trình', async () => {
   const body = new URLSearchParams({ name: 'Nguyễn Văn A', phone: '0912345678', ref_title: 'Hệ 1+4', source: 'https://x/lp/du-hoc?utm_source=fb' });
   const r = await fetch(`${base}/lp/du-hoc/dang-ky`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body });
