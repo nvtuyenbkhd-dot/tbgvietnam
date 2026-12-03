@@ -111,8 +111,8 @@ test('video giới thiệu có trên landing Kỹ sư, tệp phục vụ đượ
 
 test('landing du học: học bổng có nguồn, nút sang kỹ sư, số riêng và kênh du học, không câu chữ cấm', async () => {
   const html = await (await get('/lp/du-hoc')).text();
-  for (const s of ['class="theme-study"', 'Đánh giá hồ sơ du học', '/lp/ky-su">Đã có bằng trung cấp', 'https://zalo.me/0389316516', 'tel:0389316516', '0389 316 516', 'zalo.me/g/bouk6sujduvspnmoxcbu', 'profile.php?id=61597156261000', 'groups/1479655687454827', '20 giờ', 'english.moe.gov.tw', 'icdf.org.tw']) assert.ok(html.includes(s), s);
-  assert.ok(!/0982[ .]?735[ .]?714|kysutaiwan/.test(html), 'không lẫn số/kênh Kỹ sư');
+  for (const s of ['class="theme-study"', 'Đánh giá hồ sơ du học', '/lp/ky-su">Đã có bằng trung cấp', 'https://zalo.me/0389316516', 'tel:0389316516', 'href="https://m.me/61597156261000"', '0389 316 516', 'zalo.me/g/bouk6sujduvspnmoxcbu', 'profile.php?id=61597156261000', 'groups/1479655687454827', '20 giờ', 'english.moe.gov.tw', 'icdf.org.tw']) assert.ok(html.includes(s), s);
+  assert.ok(!/0982[ .]?735[ .]?714|kysutaiwan|61596485921858/.test(html), 'không lẫn số/kênh Kỹ sư');
   assert.ok((await (await get('/lp/ky-su')).text()).includes('0982735714'));
   assert.ok(!(await (await get('/lp/lam-viec-dai-loan')).text()).includes('0389'));
   assert.ok(!/cam kết visa|100%|uy tín nhất|số 1|hàng đầu|chỉ từ|giấy phép tư vấn/i.test(html.replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]+>/g, ' ')));

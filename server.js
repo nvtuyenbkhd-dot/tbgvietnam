@@ -75,6 +75,7 @@ app.use((req, res, next) => {
     social_tiktok: 'https://www.tiktok.com/@kysutaiwan',
     social_youtube: 'https://www.youtube.com/@kysutaiwan',
     social_fb_group: 'https://www.facebook.com/groups/1824897195603806',
+    lp_study_messenger: 'https://m.me/61597156261000',
     lp_study_youtube: 'https://www.youtube.com/@duhocdailoantb',
     lp_study_zalogroup: 'https://zalo.me/g/bouk6sujduvspnmoxcbu',
     lp_study_facebook: 'https://www.facebook.com/profile.php?id=61597156261000',
