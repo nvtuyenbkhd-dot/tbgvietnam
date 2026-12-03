@@ -75,6 +75,8 @@ app.use((req, res, next) => {
     social_tiktok: 'https://www.tiktok.com/@kysutaiwan',
     social_youtube: 'https://www.youtube.com/@kysutaiwan',
     social_fb_group: 'https://www.facebook.com/groups/1824897195603806',
+    lp_study_youtube: 'https://www.youtube.com/@duhocdailoantb',
+    lp_work_youtube: 'https://www.youtube.com/@songlamviecdailoan',
     social_zalo_group: 'https://zalo.me/g/vkb8vnvllf7smilbavbi',
     addr_hq: 'Liền kề 24, NO7B, Khu đất dịch vụ Vạn Phúc, phường Hà Đông, thành phố Hà Nội',
     addr_hcm: 'Số 27/48/2/3 Bùi Tư Toàn, khu phố 53, phường An Lạc, TP. Hồ Chí Minh',

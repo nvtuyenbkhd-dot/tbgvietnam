@@ -209,3 +209,16 @@ tr:last-child td { border-bottom: 0; }
 .tvc__v { width: 100%; max-width: 860px; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
 .tvc__v--tall { display: none; max-width: 340px; aspect-ratio: 9 / 16; }
 @media (max-width: 700px) { .tvc__v--wide { display: none; } .tvc__v--tall { display: block; } }
+/* Màu theo thương hiệu */
+.theme-study { --green: #123a6b; --green-2: #1F5FAF; --gold: #F7C52D; --gold-2: #ffd24d; --line: #d8e2f0; --alt: #f3f7fd; }
+.theme-study .hero::before { background: linear-gradient(105deg, rgba(10,35,70,.96) 0%, rgba(31,95,175,.88) 45%, rgba(31,95,175,.6) 100%); }
+.theme-study .lp-foot { background: #0b2444; }
+.theme-work { --green: #14573a; --green-2: #1E7B4F; --gold: #fff; --gold-2: #eef7f2; --line: #d5e7dd; --alt: #f3f9f6; }
+.theme-work .hero { background: #1E7B4F; }
+.theme-work .hero::before { display: none; }
+.theme-work .hero__in { grid-template-columns: 1fr; max-width: 900px; }
+.theme-work .lp-foot { background: #0f3f2a; }
+.theme-work .lp-foot h2 { color: #fff; }
+.theme-work body { padding-bottom: 0; }
+.links { margin: 0; padding-left: 1.2em; } .links li { margin-bottom: 6px; }
+@media (max-width: 420px) { .theme-study .lp-brand small, .theme-work .lp-brand small { display: block; font-size: .72rem; } }

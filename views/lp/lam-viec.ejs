@@ -1,0 +1,97 @@
+<% const navLinks = [['doi-song', 'Đời sống'], ['quyen-loi', 'Quyền lợi'], ['giay-phep', 'Tra giấy phép'], ['canh-bao', 'Cảnh báo']];
+   const footNote = 'Trang chỉ cung cấp kiến thức tham khảo. TB GROUP không nhận hồ sơ, không tuyển chọn và không thu tiền qua trang này.';
+   const news = mainUrl + '/vi/tin-tuc/';
+%><%- include('_head', { navLinks, footNote }) %>
+<section class="hero">
+  <div class="wrap hero__in">
+    <div>
+      <span class="kicker"><b>Sống &amp; Làm Việc Ở Đài Loan</b> · TB GROUP</span>
+      <h1>Hiểu đúng quyền của mình khi sống và làm việc ở Đài Loan</h1>
+      <p class="hero__sub">Trang kiến thức: đời sống, quyền lợi người lao động, cách tra doanh nghiệp có giấy phép, các khoản bị cấm thu và dấu hiệu lừa đảo. Kèm link nguồn chính thức để bạn tự đối chiếu.</p>
+      <div class="hero__cta"><a class="btn btn--cta" href="#quyen-loi">Xem quyền lợi</a><a class="btn btn--ghost" href="<%= mainUrl %>/lp/du-hoc">Muốn đi học? Xem du học</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="doi-song">
+  <div class="wrap">
+    <div class="sec__head"><span class="eyebrow">Đời sống</span><h2>Những việc nên biết sớm</h2></div>
+    <div class="grid grid--3">
+      <div class="tile"><h3>Số khẩn cấp</h3><p>110 gọi cảnh sát, 119 gọi cứu hỏa và cấp cứu. <a href="<%= news %>so-khan-cap-dai-loan-110-119-1990">Đọc thêm</a></p></div>
+      <div class="tile"><h3>Thẻ cư trú (ARC)</h3><p>Giữ thẻ và hộ chiếu của mình, theo dõi hạn thẻ. <a href="<%= news %>the-cu-tru-arc-dai-loan">Đọc thêm</a></p></div>
+      <div class="tile"><h3>Chỗ ở</h3><p>Hỏi rõ điều kiện ở trước khi ký giấy tờ. <a href="<%= news %>cho-o-lao-dong-nuoc-ngoai-dai-loan">Đọc thêm</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="quyen-loi">
+  <div class="wrap">
+    <div class="sec__head"><span class="eyebrow">Quyền lợi</span><h2>Chủ sử dụng không được làm gì?</h2><p>Theo Điều 57 Luật Dịch vụ Việc làm của Đài Loan.</p></div>
+    <div class="panel">
+      <ul>
+        <li>Giao việc ngoài phạm vi giấy phép.</li>
+        <li>Ép bạn làm việc trái ý muốn.</li>
+        <li>Giữ trái phép hộ chiếu hoặc giấy tờ cư trú.</li>
+        <li>Chiếm đoạt tài sản của người lao động.</li>
+      </ul>
+      <p class="note">Đừng tự ý bỏ việc: vắng mặt không liên lạc ba ngày liên tiếp có thể dẫn đến lệnh xuất cảnh.</p>
+      <p class="source">Nguồn: <a href="https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090001" target="_blank" rel="noopener">Employment Service Act (law.moj.gov.tw)</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="1955">
+  <div class="wrap">
+    <div class="sec__head"><span class="eyebrow">Khi cần giúp</span><h2>Đường dây 1955</h2><p>Đường dây tư vấn và khiếu nại miễn phí của Bộ Lao động Đài Loan, hoạt động 24 giờ, có hỗ trợ tiếng Việt.</p></div>
+    <div class="panel">
+      <p>Nên chuẩn bị: tên và địa chỉ chủ sử dụng, số thẻ cư trú, tên công ty môi giới, mô tả sự việc, hợp đồng, phiếu lương, tin nhắn liên quan.</p>
+      <p class="source">Nguồn: <a href="https://www.mol.gov.tw/1607/1632/1640/19077/" target="_blank" rel="noopener">Bộ Lao động Đài Loan</a> · <a href="https://www.wda.gov.tw/en/News_Content.aspx?n=179&amp;s=13459" target="_blank" rel="noopener">WDA</a> · <a href="<%= news %>duong-day-1955-dai-loan-quyen-lao-dong-nuoc-ngoai">Bài giải thích</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="giay-phep">
+  <div class="wrap">
+    <div class="sec__head"><span class="eyebrow">Trước khi tin ai</span><h2>Tra doanh nghiệp có giấy phép</h2></div>
+    <ol class="steps steps--row">
+      <li><h3>Tự gõ địa chỉ</h3><p>Mở dolab.moha.gov.vn (Cục Quản lý lao động ngoài nước). Không bấm link lạ gửi qua tin nhắn.</p></li>
+      <li><h3>Tìm đúng tên doanh nghiệp</h3><p>Xem giấy phép còn hiệu lực hay không. Cá nhân không được cấp phép làm dịch vụ này.</p></li>
+      <li><h3>Đòi giấy tờ</h3><p>Hợp đồng bằng văn bản và biên lai cho từng khoản. Tránh giao tiền mặt cho trung gian.</p></li>
+    </ol>
+    <p class="source center">Nguồn: <a href="https://dolab.moha.gov.vn" target="_blank" rel="noopener">dolab.moha.gov.vn</a> · <a href="https://colab.moha.gov.vn" target="_blank" rel="noopener">colab.moha.gov.vn</a></p>
+  </div>
+</section>
+
+<section class="sec" id="cam-thu">
+  <div class="wrap">
+    <div class="sec__head"><span class="eyebrow">Phía Đài Loan</span><h2>Các khoản bị cấm hoặc có thể vi phạm</h2></div>
+    <div class="panel">
+      <ul>
+        <li>Môi giới tại Đài Loan thu "phí môi giới" hoặc "phí chuyển chủ" của người lao động.</li>
+        <li>Thu thêm khoản ngoài danh mục được phép, hoặc thu tiền để "mua việc".</li>
+        <li>Thu phí dịch vụ trước khi cung cấp dịch vụ.</li>
+        <li>Tính riêng tiền đưa đón sân bay (đã nằm trong phí dịch vụ).</li>
+      </ul>
+      <p class="source">Nguồn: <a href="https://fw.wda.gov.tw/wda-employer/home/file/2c95efb39f68aa58019f6e1f233b19f0" target="_blank" rel="noopener">Tờ hướng dẫn của WDA</a> · <a href="<%= news %>phi-xuat-khau-lao-dong-dai-loan-phi-dich-vu-hop-phap">Bài giải thích</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="canh-bao">
+  <div class="wrap">
+    <div class="sec__head"><span class="eyebrow">Cảnh báo</span><h2>Dấu hiệu lừa đảo</h2></div>
+    <div class="panel">
+      <ul>
+        <li>Không có giấy phép nhưng thu tiền, hứa đưa đi làm việc ở nước ngoài.</li>
+        <li>Mạo danh doanh nghiệp có giấy phép hoặc cơ quan nhà nước.</li>
+        <li>Yêu cầu nộp tiền mặt cho cá nhân, trung gian không rõ ràng.</li>
+        <li>Ép ký giấy hoặc quay video xác nhận đã nộp ít hơn thực tế.</li>
+        <li>Chỉ hứa miệng, không hợp đồng, không biên lai.</li>
+      </ul>
+      <p>Nếu đã bị thu tiền trái phép: giữ bằng chứng và trình báo cơ quan Công an.</p>
+      <p class="source">Nguồn: <a href="https://baochinhphu.vn/phi-moi-gioi-tren-troi-truc-loi-xuat-khau-lao-dong-siet-ky-cuong-xu-ly-nghiem-sai-pham-102250602183615912.htm" target="_blank" rel="noopener">Báo điện tử Chính phủ, 02/06/2025</a> · <a href="<%= news %>lua-dao-xuat-khau-lao-dong-kiem-tra-doanh-nghiep">Bài giải thích</a></p>
+    </div>
+    <p class="center"><a class="btn btn--line" href="<%= mainUrl %>/vi/tin-tuc">Đọc thêm bài tin tức</a></p>
+  </div>
+</section>
+<%- include('_foot', { footNote }) %>

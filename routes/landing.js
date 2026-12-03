@@ -11,10 +11,10 @@ const { notifyLead } = require('../lib/notify');
 
 const PAGES = {
   study: {
-    program: 'study', slug: 'du-hoc', view: 'lp/du-hoc', hosts: ['du-hoc', 'duhoc'], accent: '#076b1a', accent2: '#e8f5e9',
-    title: 'Du học Đài Loan kỳ Xuân 2027 – Tự túc, Vừa học vừa làm, 1+4 | TB GROUP',
-    desc: 'Tư vấn du học Đài Loan: phân biệt hệ tự túc, vừa học vừa làm, chuyên ban quốc tế, 1+4 và ngôn ngữ. Số liệu từ trang tuyển sinh chính thức của từng trường.',
-    image: '/img/about/office1.jpg', label: 'Du học Đài Loan',
+    program: 'study', slug: 'du-hoc', view: 'lp/du-hoc', hosts: ['du-hoc', 'duhoc'], accent: '#1F5FAF', accent2: '#e8f0fb', theme: 'study',
+    title: 'Du Học Đài Loan · TB GROUP – Chọn hệ, học bổng, lộ trình hồ sơ',
+    desc: 'Chọn hệ du học Đài Loan (1+4, ngôn ngữ, chính quy, vừa học vừa làm), học bổng có nguồn chính thức, lộ trình hồ sơ và đánh giá hồ sơ du học.',
+    image: '/img/about/office1.jpg', label: 'Du Học Đài Loan', zaloDefault: '0982735714', social: true,
   },
   engineer: {
     program: 'engineer', slug: 'ky-su', view: 'lp/ky-su', hosts: ['ky-su', 'kysu'], accent: '#b45309', accent2: '#fff4e5',
@@ -28,6 +28,14 @@ const PAGES = {
     desc: 'Tìm hiểu quy trình đi làm việc tại Đài Loan từ A đến Z: điều kiện, các bước, giấy tờ, chi phí cần hỏi rõ trước khi ký. Đăng ký tư vấn.',
     image: '/img/activity/air9.jpg', label: 'Xuất khẩu lao động',
   },
+  // CHỈ KIẾN THỨC: không form, không liên hệ, không mã quảng cáo. noindex đến khi luật sư xác nhận.
+  work: {
+    program: 'work', slug: 'lam-viec-dai-loan', view: 'lp/lam-viec', hosts: ['lam-viec', 'lamviec'], accent: '#1E7B4F', accent2: '#e7f4ee', theme: 'work',
+    title: 'Sống & Làm Việc Ở Đài Loan · TB GROUP – Kiến thức cho người lao động',
+    desc: 'Kiến thức về đời sống và quyền lợi người lao động tại Đài Loan, cách tra doanh nghiệp có giấy phép, dấu hiệu lừa đảo, đường dây 1955.',
+    image: '/img/news/duong-day-1955-dai-loan-quyen-lao-dong-nuoc-ngoai.jpg', label: 'Sống & Làm Việc Ở Đài Loan',
+    infoOnly: true, noindex: true, social: true,
+  },
 };
 const BY_SLUG = Object.fromEntries(Object.values(PAGES).map((p) => [p.slug, p]));
 const BY_HOST = {};
@@ -39,7 +47,7 @@ const digits = (s) => String(s || '').replace(/\D/g, '');
 function contactFor(S, page) {
   const k = `lp_${page.program}_`;
   const phone = digits(S[k + 'phone']) || digits(S.hotline_tel);
-  const zalo = digits(S[k + 'zalo']) || digits(S.zalo) || phone;
+  const zalo = digits(S[k + 'zalo']) || page.zaloDefault || digits(S.zalo) || phone;
   const messenger = (S[k + 'messenger'] || S.social_fb_page || '').trim();
   const show = phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1.$2.$3');
   return { phone, phoneShow: S[k + 'phone'] ? show : S.hotline || show, zalo, messenger: /^https:\/\//.test(messenger) ? messenger : '' };
@@ -89,8 +97,9 @@ router.use((req, res, next) => {
   if (!page) return next('router');
   res.locals.page = page;
   res.locals.base = req.lpBase || '';
-  res.locals.C = contactFor(res.locals.S, page);
-  res.locals.track = trackFor(res.locals.S);
+  res.locals.C = page.infoOnly ? { phone: '', phoneShow: '', zalo: '', messenger: '' } : contactFor(res.locals.S, page);
+  res.locals.track = trackFor(page.infoOnly ? {} : res.locals.S);
+  if (page.noindex) res.set('X-Robots-Tag', 'noindex, nofollow');
   res.locals.esc = H.esc;
   res.locals.ic = icon;
   res.locals.richText = H.richText;
@@ -111,7 +120,7 @@ router.get('/', (req, res) => {
     data.industries = Object.entries(ind).sort((a, b) => b[1] - a[1]);
   }
   if (page.program === 'study') {
-    data.schools = all("SELECT slug,name_vi,city,type,intake,deadline,image FROM schools WHERE published=1 ORDER BY name_vi");
+    data.schools = all("SELECT slug,name_vi,city,type,intake,image FROM schools WHERE published=1 ORDER BY name_vi");
   }
   const host = req.get('host');
   const canonical = req.lpBase === '' ? `https://${host}/` : `${res.locals.siteUrl}${req.lpBase}/`;
@@ -121,6 +130,7 @@ router.get('/', (req, res) => {
 router.post('/dang-ky', limiter, (req, res) => {
   const page = req.lpPage;
   const fail = (errors, status = 422) => res.status(status).json({ ok: false, errors });
+  if (page.infoOnly) return fail({ _: 'Trang này không nhận đăng ký.' }, 404);
   const origin = req.get('origin');
   if (origin) { try { if (new URL(origin).host !== req.get('host')) return fail({ _: 'Không gửi được, vui lòng thử lại.' }, 403); } catch { return fail({ _: 'Không gửi được, vui lòng thử lại.' }, 403); } }
   if (req.body.company_site) return res.json({ ok: true }); // ô bẫy bot

@@ -109,6 +109,33 @@ test('video giới thiệu có trên landing Kỹ sư, tệp phục vụ đượ
   }
 });
 
+test('landing du học: học bổng có nguồn, nút sang kỹ sư, Zalo đúng số, không câu chữ cấm', async () => {
+  const html = await (await get('/lp/du-hoc')).text();
+  for (const s of ['class="theme-study"', 'Đánh giá hồ sơ du học', '/lp/ky-su">Đã có bằng trung cấp', 'https://zalo.me/0982735714', '20 giờ', 'english.moe.gov.tw', 'icdf.org.tw']) assert.ok(html.includes(s), s);
+  assert.ok(!/cam kết visa|100%|uy tín nhất|số 1|hàng đầu|chỉ từ|giấy phép tư vấn/i.test(html.replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]+>/g, ' ')));
+});
+
+test('landing làm việc: chỉ kiến thức, noindex, không form/liên hệ/mã quảng cáo, link bài đọc được', async () => {
+  setSetting('pixel_meta', '1234567890123456');
+  const r = await get('/lp/lam-viec-dai-loan');
+  assert.equal(r.status, 200);
+  const html = await r.text();
+  assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'));
+  assert.ok(!/<form|tel:|zalo|messenger|mailto:|data-track|lp-track|1234567890123456|lp-dock|Đài tệ|NT\$|\/viec-lam|\/lp\/ky-su|\/lp\/xuat-khau/i.test(html));
+  for (const [, p] of html.matchAll(/href="https?:\/\/[^/"]+(\/vi\/tin-tuc[^"]*)"/g)) assert.equal((await get(p)).status, 200, p);
+  const post = await fetch(`${base}/lp/lam-viec-dai-loan/dang-ky`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ name: 'An Văn', phone: '0912345678' }) });
+  assert.equal(post.status, 404);
+  setSetting('pixel_meta', '');
+});
+
+test('link YouTube riêng của từng thương hiệu ở chân trang', async () => {
+  for (const [slug, h] of [['du-hoc', '@duhocdailoantb'], ['lam-viec-dai-loan', '@songlamviecdailoan']]) {
+    const foot = (await (await get(`/lp/${slug}`)).text()).split('<footer')[1];
+    assert.ok(foot.includes(`href="https://www.youtube.com/${h}"`), slug);
+    assert.ok(!foot.includes('@kysutaiwan'), slug);
+  }
+});
+
 test('đăng ký từ landing lưu đúng chương trình', async () => {
   const body = new URLSearchParams({ name: 'Nguyễn Văn A', phone: '0912345678', ref_title: 'Hệ 1+4', source: 'https://x/lp/du-hoc?utm_source=fb' });
   const r = await fetch(`${base}/lp/du-hoc/dang-ky`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body });

@@ -1,22 +1,23 @@
-<% const navLinks = [['he', 'Các hệ học'], ['truong', 'Trường'], ['quy-trinh', 'Quy trình'], ['hoi-dap', 'Hỏi đáp']];
+<% const navLinks = [['he', 'Chọn hệ'], ['hoc-bong', 'Học bổng'], ['truong', 'Trường'], ['quy-trinh', 'Lộ trình'], ['hoi-dap', 'Hỏi đáp']];
    const footNote = 'Thông tin tuyển sinh lấy từ trang chính thức của từng trường và Bộ Giáo dục Đài Loan; mốc hạn có thể thay đổi, vui lòng xác nhận lại với tư vấn viên.';
-   const HE = ['Hệ tự túc (cử nhân, thạc sĩ)', 'Hệ vừa học vừa làm', 'Chuyên ban quốc tế', 'Hệ 1+4', 'Hệ ngôn ngữ (học tiếng Hoa)', 'Chưa biết chọn hệ nào'];
+   const HE = ['Hệ chính quy tự túc (cử nhân, thạc sĩ)', 'Hệ vừa học vừa làm', 'Chuyên ban quốc tế', 'Hệ 1+4', 'Hệ ngôn ngữ (học tiếng Hoa)', 'Chưa biết chọn hệ nào'];
 %><%- include('_head', { navLinks, footNote }) %>
 <section class="hero">
   <div class="hero__bg"><img src="/img/about/office1.jpg" alt="" width="1000" height="750" fetchpriority="high"></div>
   <div class="wrap hero__in">
     <div>
       <span class="kicker"><b>Du học Đài Loan</b> · Kỳ Xuân 2027 và Thu 2027</span>
-      <h1>Du học Đài Loan: <em>chọn đúng hệ</em>, đúng trường, đúng ngân sách</h1>
+      <h1>Du học Đài Loan, nói thật: <em>chọn đúng hệ</em> trước khi chọn trường</h1>
       <p class="hero__sub">Tự túc, vừa học vừa làm, chuyên ban quốc tế, 1+4 hay học tiếng Hoa? Mỗi hệ có điều kiện, chi phí và rủi ro khác nhau. Chúng tôi giúp bạn đọc đúng thông tin từ trang tuyển sinh chính thức của trường.</p>
       <ul class="ticks">
-        <li>So sánh rõ 5 hệ học, không "hứa" những gì trường không công bố</li>
+        <li>So sánh rõ các hệ học, chỉ nêu điều trường đã công bố</li>
         <li>Tư vấn hồ sơ, chứng minh tài chính, chứng chỉ tiếng Hoa (TOCFL)</li>
         <li>Văn phòng tại Hà Nội, TP. Hồ Chí Minh và Đài Loan</li>
       </ul>
-      <div class="hero__cta"><a class="btn btn--cta" href="#he">Xem các hệ học</a><% if (C.zalo) { %><a class="btn btn--ghost" href="https://zalo.me/<%= C.zalo %>" target="_blank" rel="noopener" data-track="Contact" data-channel="zalo">Nhắn Zalo tư vấn</a><% } %></div>
+      <div class="hero__cta"><a class="btn btn--cta" href="#dang-ky">Đánh giá hồ sơ du học</a><% if (C.zalo) { %><a class="btn btn--ghost" href="https://zalo.me/<%= C.zalo %>" target="_blank" rel="noopener" data-track="Contact" data-channel="zalo">Nhắn Zalo tư vấn</a><% } %></div>
+      <p class="hero__group"><a href="<%= mainUrl %>/lp/ky-su">Đã có bằng trung cấp trở lên? Xem diện kỹ sư</a></p>
     </div>
-    <%- include('_form', { id: 'hero', title: 'Đăng ký tư vấn miễn phí', sub: 'Để lại số điện thoại, tư vấn viên gọi lại để lọc hệ và trường phù hợp.', selectLabel: 'Hệ bạn quan tâm', options: HE, asking: '', cta: 'Nhận tư vấn du học' }) %>
+    <%- include('_form', { id: 'hero', title: 'Đánh giá hồ sơ du học', sub: 'Để lại số điện thoại, tư vấn viên gọi lại để lọc hệ và trường phù hợp.', selectLabel: 'Hệ bạn quan tâm', options: HE, asking: 'Bằng cấp và trình độ tiếng hiện có', cta: 'Gửi để được đánh giá' }) %>
   </div>
 </section>
 
@@ -34,13 +35,13 @@
     <div class="sec__head"><span class="eyebrow">5 hệ học thường gặp</span><h2>Bạn phù hợp với hệ nào?</h2><p>Chọn một hệ để xem điều kiện thường gặp. Mức cụ thể khác nhau theo từng trường.</p></div>
     <div data-tabs data-sync="#hero-ref">
       <div class="tabs" role="tablist" aria-label="Chọn hệ học">
-        <% [['t1', 'Tự túc', HE[0]], ['t2', 'Vừa học vừa làm', HE[1]], ['t3', 'Chuyên ban quốc tế', HE[2]], ['t4', '1+4', HE[3]], ['t5', 'Ngôn ngữ', HE[4]]].forEach(function (t, i) { %>
+        <% [['t1', 'Chính quy', HE[0]], ['t2', 'Vừa học vừa làm', HE[1]], ['t3', 'Chuyên ban quốc tế', HE[2]], ['t4', '1+4', HE[3]], ['t5', 'Ngôn ngữ', HE[4]]].forEach(function (t, i) { %>
         <button class="tab" role="tab" id="tab-<%= t[0] %>" aria-controls="p-<%= t[0] %>" aria-selected="<%= i === 0 %>" tabindex="<%= i === 0 ? 0 : -1 %>" data-value="<%= t[2] %>"><%= t[1] %></button>
         <% }) %>
       </div>
 
       <div class="panel" role="tabpanel" id="p-t1" aria-labelledby="tab-t1">
-        <h3>Hệ tự túc: cử nhân, thạc sĩ, tiến sĩ</h3>
+        <h3>Hệ chính quy tự túc: cử nhân, thạc sĩ, tiến sĩ</h3>
         <div class="panel__cols">
           <div><h4>Bản chất</h4><p>Bạn nộp hồ sơ trực tiếp cho trường theo quy định của Bộ Giáo dục (MOE), tự chi trả học phí và sinh hoạt, học chương trình lấy bằng chính quy.</p>
             <h4>Phù hợp với</h4><ul><li>Đã tốt nghiệp THPT (cử nhân) hoặc đại học (thạc sĩ)</li><li>Gia đình chủ động được tài chính</li><li>Có hoặc đang học tiếng Hoa, hoặc chọn chương trình dạy bằng tiếng Anh</li></ul></div>
@@ -55,7 +56,7 @@
           <div><h4>Bản chất</h4><p>Chương trình hợp tác giữa trường và doanh nghiệp (產學合作專班), có thực tập hoặc làm việc theo thỏa thuận của chương trình. Không phải trường nào cũng mở cho sinh viên Việt Nam ở mọi kỳ.</p>
             <h4>Phù hợp với</h4><ul><li>Muốn vừa học lấy bằng vừa có trải nghiệm làm việc</li><li>Chấp nhận học tiếng Hoa và lịch học, làm kín hơn</li></ul></div>
           <div><h4>Cần hỏi kỹ trước khi đăng ký</h4><ul><li>Thời gian thực tập, nơi làm, thu nhập và các khoản trừ</li><li>Học phí, ký túc xá và ai là người chi trả từng khoản</li><li>Chương trình mở cho diện nào (sinh viên nước ngoài hay chỉ kiều sinh)</li></ul>
-            <p class="note">Theo quy định của Bộ Lao động Đài Loan, sinh viên nước ngoài muốn làm thêm phải xin giấy phép trước và bị giới hạn số giờ mỗi tuần ngoài kỳ nghỉ. "Vừa học vừa làm" không có nghĩa là làm toàn thời gian.</p></div>
+            <p class="note">Theo quy định của Bộ Lao động Đài Loan, sinh viên nước ngoài muốn làm thêm phải xin giấy phép trước, và trong kỳ học làm tối đa 20 giờ mỗi tuần. "Vừa học vừa làm" không có nghĩa là làm toàn thời gian.</p></div>
         </div>
       </div>
 
@@ -90,7 +91,21 @@
   </div>
 </section>
 
-<section class="sec sec--alt" id="truong">
+<section class="sec sec--alt" id="hoc-bong">
+  <div class="wrap">
+    <div class="sec__head"><span class="eyebrow">Học bổng chính phủ</span><h2>Học bổng MOE và TaiwanICDF</h2><p>Học bổng có xét chọn và điều kiện riêng. Mức và hạn nộp thay đổi theo năm, hãy đối chiếu nguồn chính thức.</p></div>
+    <div class="grid grid--2">
+      <div class="tile"><h3>Taiwan Scholarship (Bộ Giáo dục, MOE)</h3>
+        <p>Cho chương trình cấp bằng. Theo trang giới thiệu của MOE: học phí và phí học tập được chi tối đa 40.000 Đài tệ mỗi học kỳ; sinh hoạt phí 15.000 Đài tệ/tháng (đại học), 20.000 Đài tệ/tháng (thạc sĩ, tiến sĩ). Hỏi Văn phòng Kinh tế Văn hóa Đài Bắc tại Việt Nam để biết lịch nộp cho người Việt.</p>
+        <ul class="links"><li><a href="https://english.moe.gov.tw/cp-24-16833-23C09-1.html" target="_blank" rel="noopener">Trang của MOE</a></li><li><a href="https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7" target="_blank" rel="noopener">Hướng dẫn học bổng</a></li></ul></div>
+      <div class="tile"><h3>TaiwanICDF</h3>
+        <p>Học bổng cho sinh viên từ các nước đối tác, học tại trường đối tác. Mùa 2027 nhận hồ sơ từ 1/12/2026 đến 15/3/2027. Cần xem sổ tay hướng dẫn để biết công dân Việt Nam có thuộc diện được nộp hay không, đừng mặc định là đủ điều kiện.</p>
+        <ul class="links"><li><a href="https://www.icdf.org.tw/wSite/np?ctNode=31562&amp;mp=2" target="_blank" rel="noopener">Trang học bổng TaiwanICDF</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="truong">
   <div class="wrap">
     <div class="sec__head"><span class="eyebrow">Trường tham khảo</span><h2>Trường đã có thông tin tuyển sinh</h2><p>Nhấn vào từng trường để xem mốc hạn, điều kiện và nguồn trích dẫn.</p></div>
     <div class="cards">
@@ -98,7 +113,7 @@
       <a class="sc" href="<%= mainUrl %>/vi/du-hoc/<%= s.slug %>" rel="noopener">
         <% if (s.image) { %><img class="sc__img" src="<%= s.image %>" alt="" loading="lazy" width="640" height="360"><% } %>
         <div class="sc__b"><span class="sc__tag"><%= s.city %></span><h3><%= s.name_vi %></h3>
-          <% if (s.deadline) { %><p class="sc__m">Hạn nộp: <%= s.deadline %></p><% } %><span class="sc__more">Xem chi tiết →</span></div>
+          <% if (s.intake) { %><p class="sc__m">Kỳ nhập học: <%= s.intake %></p><% } %><span class="sc__more">Xem chi tiết →</span></div>
       </a>
       <% }) %>
     </div>
@@ -136,7 +151,7 @@
     <div class="faq">
       <details><summary>Tôi chưa biết tiếng Hoa thì có đi du học được không?</summary><div class="ans"><p>Có hai hướng thường gặp: học hệ 1+4 hoặc khóa ngôn ngữ để làm quen tiếng Hoa trước, hoặc chọn chương trình dạy bằng tiếng Anh nếu trường có mở. Điều kiện cụ thể do từng trường quy định.</p></div></details>
       <details><summary>Chi phí cần chuẩn bị gồm những gì?</summary><div class="ans"><p>Gồm học phí và tạp phí, lệ phí hồ sơ, tiền ở, bảo hiểm, vé máy bay và khoản chứng minh tài chính mà trường yêu cầu. Mức cụ thể khác nhau giữa các trường, tư vấn viên sẽ lập bảng ước tính theo trường bạn chọn.</p></div></details>
-      <details><summary>Sinh viên quốc tế có được đi làm thêm không?</summary><div class="ans"><p>Được phép trong khuôn khổ quy định: cần xin giấy phép trước khi làm và bị giới hạn số giờ mỗi tuần ngoài kỳ nghỉ. Làm khi chưa có phép có thể bị phạt. Vì vậy hãy xem làm thêm là phần hỗ trợ, không phải nguồn tài chính chính.</p></div></details>
+      <details><summary>Sinh viên quốc tế có được đi làm thêm không?</summary><div class="ans"><p>Được phép trong khuôn khổ quy định: cần xin giấy phép trước khi làm, và trong kỳ học làm tối đa 20 giờ mỗi tuần. Làm khi chưa có phép có thể bị phạt. Vì vậy hãy xem làm thêm là phần hỗ trợ, không phải nguồn tài chính chính.</p></div></details>
       <details><summary>Hạn nộp hồ sơ kỳ Xuân 2027 còn không?</summary><div class="ans"><p>Phần lớn trường đã đóng hồ sơ kỳ Xuân, một số ít vẫn còn nhận, và nhiều trường mở kỳ Thu 2027. Hãy để lại số điện thoại để được kiểm tra mốc hạn mới nhất của trường bạn quan tâm.</p></div></details>
       <details><summary>Tư vấn có mất phí không?</summary><div class="ans"><p>Buổi tư vấn ban đầu để chọn hệ và trường là miễn phí. Mọi khoản phí dịch vụ (nếu có) sẽ được nêu rõ bằng văn bản trước khi bạn quyết định.</p></div></details>
     </div>
@@ -150,7 +165,7 @@
       <p>Mỗi trường có lịch riêng và chỉ tiêu có hạn. Để lại thông tin, chúng tôi sẽ kiểm tra mốc hạn mới nhất và gọi lại cho bạn.</p>
       <ul class="ticks"><li>Gọi lại trong giờ làm việc</li><li>Không cần có sẵn hồ sơ khi tư vấn lần đầu</li></ul>
     </div>
-    <%- include('_form', { id: 'cta', title: 'Nhận tư vấn du học', sub: '', selectLabel: 'Hệ bạn quan tâm', options: HE, asking: '', cta: 'Gửi đăng ký' }) %>
+    <%- include('_form', { id: 'cta', title: 'Đánh giá hồ sơ du học', sub: '', selectLabel: 'Hệ bạn quan tâm', options: HE, asking: '', cta: 'Gửi đăng ký' }) %>
   </div>
 </section>
 <%- include('_foot', { footNote }) %>

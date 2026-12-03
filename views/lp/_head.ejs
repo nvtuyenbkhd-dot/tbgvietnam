@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="vi" style="--accent:<%= page.accent %>;--accent-soft:<%= page.accent2 %>">
+<html lang="vi"<% if (page.theme) { %> class="theme-<%= page.theme %>"<% } %> style="--accent:<%= page.accent %>;--accent-soft:<%= page.accent2 %>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= page.title %></title>
 <meta name="description" content="<%= page.desc %>">
 <link rel="canonical" href="<%= canonical %>">
-<meta name="theme-color" content="#0a3d14">
+<meta name="theme-color" content="<%= page.theme ? page.accent : '#0a3d14' %>">
+<% if (page.noindex) { %><meta name="robots" content="noindex, nofollow">
+<% } %>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="<%= page.title %>">
@@ -18,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/landing.css?v=4">
+<link rel="stylesheet" href="/css/landing.css?v=5">
 <script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'TB GROUP', legalName: 'Công ty cổ phần Tập đoàn TB Việt Nam', url: mainUrl, logo: mainUrl + '/img/icon-512.png', telephone: C.phone ? '+84' + C.phone.replace(/^0/, '') : undefined }).replace(/</g, '\\u003c') %></script>
 </head>
 <body data-program="<%= page.program %>" data-meta="<%= track.meta %>" data-tiktok="<%= track.tiktok %>" data-ga4="<%= track.ga4 %>" data-gads="<%= track.gads %>" data-gads-label="<%= track.gadsLabel %>">
-<a class="skip" href="#dang-ky">Đến form đăng ký</a>
+<a class="skip" href="<%= page.infoOnly ? '#main' : '#dang-ky' %>"><%= page.infoOnly ? 'Đến nội dung' : 'Đến form đăng ký' %></a>
 <header class="lp-head">
   <div class="wrap lp-head__in">
     <a class="lp-brand" href="<%= base || '/' %>" aria-label="TB GROUP">
