@@ -14,7 +14,7 @@ const PAGES = {
     program: 'study', slug: 'du-hoc', view: 'lp/du-hoc', hosts: ['du-hoc', 'duhoc'], accent: '#1F5FAF', accent2: '#e8f0fb', theme: 'study',
     title: 'Du Học Đài Loan · TB GROUP – Chọn hệ, học bổng, lộ trình hồ sơ',
     desc: 'Chọn hệ du học Đài Loan (1+4, ngôn ngữ, chính quy, vừa học vừa làm), học bổng có nguồn chính thức, lộ trình hồ sơ và đánh giá hồ sơ du học.',
-    image: '/img/about/office1.jpg', label: 'Du Học Đài Loan', zaloDefault: '0982735714', social: true,
+    image: '/img/about/office1.jpg', label: 'Du Học Đài Loan', phoneDefault: '0389316516', phoneShowDefault: '0389 316 516', zaloDefault: '0389316516', social: true,
   },
   engineer: {
     program: 'engineer', slug: 'ky-su', view: 'lp/ky-su', hosts: ['ky-su', 'kysu'], accent: '#b45309', accent2: '#fff4e5',
@@ -46,11 +46,12 @@ const digits = (s) => String(s || '').replace(/\D/g, '');
 // Liên hệ riêng cho từng trang (nhập trong /admin/settings: lp_<khoá>_phone/zalo/messenger); thiếu thì dùng chung
 function contactFor(S, page) {
   const k = `lp_${page.program}_`;
-  const phone = digits(S[k + 'phone']) || digits(S.hotline_tel);
+  const phone = digits(S[k + 'phone']) || page.phoneDefault || digits(S.hotline_tel);
   const zalo = digits(S[k + 'zalo']) || page.zaloDefault || digits(S.zalo) || phone;
   const messenger = (S[k + 'messenger'] || S.social_fb_page || '').trim();
   const show = phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1.$2.$3');
-  return { phone, phoneShow: S[k + 'phone'] ? show : S.hotline || show, zalo, messenger: /^https:\/\//.test(messenger) ? messenger : '' };
+  const shared = page.phoneDefault ? page.phoneShowDefault : S.hotline || show;
+  return { phone, phoneShow: S[k + 'phone'] ? show : shared, zalo, messenger: /^https:\/\//.test(messenger) ? messenger : '' };
 }
 
 function trackFor(S) {

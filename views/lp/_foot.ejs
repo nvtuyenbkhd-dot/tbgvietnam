@@ -21,7 +21,7 @@
         <% if (page.program === 'engineer' && /^https:\/\//.test(S.social_youtube || '')) { %><li><a href="<%= S.social_youtube %>" target="_blank" rel="noopener" data-track="YouTubeClick">Xem video tư vấn trên YouTube</a></li><% } %>
         <% if (page.program === 'engineer' && /^https:\/\//.test(S.social_tiktok || '')) { %><li><a href="<%= S.social_tiktok %>" target="_blank" rel="noopener" data-track="TikTokClick">Xem video trên TikTok @kysutaiwan</a></li><% } %>
         <%# Link mạng xã hội riêng của từng thương hiệu: để trống đến khi nhập lp_<chương trình>_facebook/fbgroup/tiktok/youtube %>
-        <% if (page.social) { [['facebook', 'Fanpage'], ['fbgroup', 'Nhóm Facebook'], ['tiktok', 'TikTok'], ['youtube', 'YouTube']].forEach(function (x) { const u = S['lp_' + page.program + '_' + x[0]]; if (/^https:\/\//.test(u || '')) { %><li><a href="<%= u %>" target="_blank" rel="noopener"><%= x[1] %></a></li><% } }) } %>
+        <% if (page.social) { [['zalogroup', 'Nhóm Zalo du học'], ['facebook', 'Fanpage'], ['fbgroup', 'Nhóm Facebook'], ['tiktok', 'TikTok'], ['youtube', 'YouTube']].forEach(function (x) { const u = S['lp_' + page.program + '_' + x[0]]; if (/^https:\/\//.test(u || '')) { %><li><a href="<%= u %>" target="_blank" rel="noopener"><%= x[1] %></a></li><% } }) } %>
         <% if (page.infoOnly) { %><li><a href="<%= mainUrl %>/vi/tin-tuc" rel="noopener">Đọc thêm bài tin tức</a></li><% } else { %><li><a href="<%= mainUrl %>/vi/" rel="noopener">Website chính: duhoctbg.com</a></li><% } %>
       </ul>
     </div>
