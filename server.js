@@ -20,6 +20,7 @@ if (isProd && !process.env.SESSION_SECRET) {
 
 const app = express();
 app.set('trust proxy', 1);
+app.use(require('./lib/canonical').canonicalRedirect);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
