@@ -29,6 +29,9 @@ p { margin: 0 0 1em; }
 .btn--call:hover { filter: brightness(1.1); }
 .btn--line { border-color: var(--accent); color: var(--accent); background: #fff; }
 .btn--line:hover { background: var(--accent-soft); }
+.btn--zalo { background: #0068ff; border-color: #0068ff; color: #fff; font-size: 1.05rem; min-height: 52px; box-shadow: 0 6px 18px rgba(0,104,255,.35); }
+.btn--zalo:hover { background: #0054d1; transform: translateY(-1px); }
+.hero__pay { margin: 0 0 10px; font-size: 1.2rem; color: #fff; } .hero__pay b { color: var(--gold); } .hero__pay small { display: block; font-size: .85rem; opacity: .8; }
 .btn--ghost { border-color: rgba(255,255,255,.6); color: #fff; }
 .btn--ghost:hover { background: rgba(255,255,255,.14); }
 .btn--block { width: 100%; }

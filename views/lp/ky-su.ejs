@@ -8,13 +8,14 @@
     <div>
       <span class="kicker"><b><%= jobs.length %> đơn tuyển</b> đang mở · Kỹ sư và lao động kỹ thuật</span>
       <h1>Làm kỹ sư, thợ kỹ thuật tại <em>Đài Loan</em>: chọn đơn rõ ràng, thông tin minh bạch</h1>
+      <p class="hero__pay">Nhiều đơn mức thu nhập tham khảo khoảng <b>48.000 Đài tệ/tháng</b> <small>(theo từng đơn, số chính xác theo hợp đồng lao động)</small></p>
       <p class="hero__sub">Cơ điện, xây dựng, cơ khí, thang máy, CNC... Mỗi đơn nêu ngành, nơi làm việc và mức thu nhập tham khảo. Điều kiện chính xác được đối chiếu trước khi bạn quyết định.</p>
       <ul class="ticks">
         <li>Xem đơn thật, đọc điều kiện trước khi để lại thông tin</li>
         <li>Tư vấn hồ sơ, phỏng vấn và thủ tục xuất cảnh</li>
         <li>Đội ngũ có văn phòng tại Hà Nội, TP. Hồ Chí Minh và Đài Trung</li>
       </ul>
-      <div class="hero__cta"><a class="btn btn--cta" href="#don">Xem đơn đang tuyển</a><% if (C.zalo) { %><a class="btn btn--ghost" href="https://zalo.me/<%= C.zalo %>" target="_blank" rel="noopener" data-track="Contact" data-channel="zalo">Nhắn Zalo tư vấn</a><% } %></div>
+      <div class="hero__cta"><a class="btn btn--cta" href="#don">Xem đơn đang tuyển</a><% if (C.zalo) { %><a class="btn btn--zalo" href="https://zalo.me/<%= C.zalo %>" target="_blank" rel="noopener" data-track="Contact" data-channel="zalo">Nhắn Zalo tư vấn</a><% } %></div>
       <p class="hero__group"><% if (/^https:\/\//.test(S.social_fb_group || '')) { %><a href="<%= S.social_fb_group %>" target="_blank" rel="noopener" data-track="JoinGroup">Tham gia nhóm Facebook</a><% } %><% if (/^https:\/\//.test(S.social_zalo_group || '')) { %><a href="<%= S.social_zalo_group %>" target="_blank" rel="noopener" data-track="JoinZaloGroup">Nhóm Zalo cập nhật đơn mỗi ngày</a><% } %></p>
     </div>
     <%- include('_form', { id: 'hero', title: 'Đăng ký tư vấn miễn phí', sub: 'Để lại số điện thoại, tư vấn viên gọi lại để xem bạn phù hợp đơn nào.', selectLabel: 'Ngành bạn quan tâm', options: NGANH, asking: 'Kinh nghiệm hiện tại (không bắt buộc)', cta: 'Nhận tư vấn kỹ sư' }) %>
